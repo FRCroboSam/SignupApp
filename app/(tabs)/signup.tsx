@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import * as Location from 'expo-location';
+import { v4 as uuidv4 } from 'uuid';
 import { supabase } from './supabaseClient';
 
 import React, { useEffect, useRef, useState } from 'react';
@@ -140,10 +141,13 @@ export default function Signup() {
 
   const handleSubmit = async () => {
     if (!location) return Alert.alert('Please select your location');
+    const uniqueId = Date.now() * 1_000_000 + Math.floor(Math.random() * 1_000_000);
 
     const ageNumber = Number(age);
     const dataToInsert = {
+      id: uniqueId,
       email,
+      uuid: uuidv4(),
       first_name: firstName,
       last_name: lastName,
       phone_number: phoneNumber,
