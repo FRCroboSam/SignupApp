@@ -1,7 +1,8 @@
-import { REACT_APP_SUPABASE_ANON_KEY, REACT_APP_SUPABASE_URL } from '@env';
+// import { REACT_APP_SUPABASE_ANON_KEY, REACT_APP_SUPABASE_URL } from '@env';
 import { createClient } from "@supabase/supabase-js";
-
-export const supabase = createClient(REACT_APP_SUPABASE_URL, REACT_APP_SUPABASE_ANON_KEY);
+console.log("HELLO")
+console.log(process.env.EXPO_PUBLIC_REACT_APP_SUPABASE_URL)
+export const supabase = createClient(process.env.EXPO_PUBLIC_REACT_APP_SUPABASE_URL!, process.env.EXPO_PUBLIC_REACT_APP_SUPABASE_ANON_KEY!);
 
 
 
