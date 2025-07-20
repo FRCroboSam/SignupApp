@@ -14,7 +14,12 @@
         "NSLocationWhenInUseUsageDescription": "We use your location to help you find nearby services for athletes.",
         "ITSAppUsesNonExemptEncryption": false
       },
-      "bundleIdentifier": "com.swangsam.SignupApp"
+      "bundleIdentifier": "com.swangsam.SignupApp",
+      "splash": {
+        "image": "./assets/images/blue_logo.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#ffffff"
+      }
     },
     "android": {
       "adaptiveIcon": {
