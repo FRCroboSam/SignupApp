@@ -2,9 +2,13 @@ import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import * as Location from 'expo-location';
 import 'react-native-get-random-values';
+import sanitizeHtml from 'sanitize-html';
 import { v4 as uuidv4 } from 'uuid';
 import { supabase } from './supabaseClient';
- 
+
+const clean = (s: string | null | undefined) =>
+  s ? sanitizeHtml(s.trim(), { allowedTags: [], allowedAttributes: {} }) : null;
+
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Alert,
@@ -144,19 +148,20 @@ export default function Signup() {
     if (!location) return Alert.alert('Please select your location');
     const ageNumber = Number(age);
     const dataToInsert = {
-      email,
+      email: clean(email),
       uuid: uuidv4(),
-      first_name: firstName,
-      last_name: lastName,
-      phone_number: phoneNumber,
+      first_name: clean(firstName),
+      last_name: clean(lastName),
+      phone_number: clean(phoneNumber),
       age: ageNumber || null,
-      sport,
-      address,
-      parent_email: ageNumber < 18 ? parentEmail : null,
-      parent_phone: ageNumber < 18 ? parentPhone : null,
-      location: location ? `POINT(${location.longitude} ${location.latitude})` : null,
+      sport: clean(sport),
+      address: clean(address),
+      parent_email: ageNumber < 18 ? clean(parentEmail) : null,
+      parent_phone: ageNumber < 18 ? clean(parentPhone) : null,
+      // location: location ? `POINT(${location.longitude} ${location.latitude})` : null,
       created_at: new Date().toISOString(),
     };
+
 
     try {
       const { data, error } = await supabase.from('User_Signups').insert([dataToInsert]);
