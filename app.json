@@ -33,7 +33,7 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
+          "image": "./assets/images/blue_logo.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundImage": "./assets/images/background.jpeg"
